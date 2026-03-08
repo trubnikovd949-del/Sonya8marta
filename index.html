@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любимым женщинам</title>
+    <style>
+        /* Основные стили страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Чтобы звёздочки не растягивали страницу */
+        }
+
+        /* Контейнер открытки */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #ffdde1;
+        }
+
+        /* Заголовок */
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        /* Текст поздравления */
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #ff9a9e;
+            font-weight: bold;
+        }
+
+        /* Кнопка */
+        .magic-btn {
+            background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
+            outline: none;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 154, 158, 0.6);
+        }
+
+        .magic-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Стили для падающих звёздочек */
+        .star {
+            position: absolute;
+            top: -50px;
+            color: #ffd700; /* Золотой цвет */
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none; /* Чтобы сквозь звёзды можно было кликать */
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>С Праздником! 🌸</h1>
+        <p>
+            Дорогая мама, любимая бабушка и моя чудесная сестра! <br><br>
+            Вы — самые родные и важные женщины в моей жизни. Спасибо вам за вашу бесконечную любовь, заботу и тепло, которое вы дарите каждый день. <br>
+            Пусть ваши глаза всегда сияют от счастья, а жизнь будет наполнена радостью и приятными сюрпризами. <br><br>
+            Я вас очень сильно люблю! ❤️
+        </p>
+        <button class="magic-btn" onclick="createStars()">Нажми меня ✨</button>
+    </div>
+
+    <script>
+        function createStars() {
+            // Создаем 50 звёздочек
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    star.innerHTML = '★'; // Можно заменить на '♥' или '✿'
+                    
+                    // Случайная позиция по горизонтали
+                    star.style.left = Math.random() * 100 + 'vw';
+                    
+                    // Случайный размер
+                    star.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    
+                    // Случайная длительность падения
+                    star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    // Случайный цвет (золотой, розовый, голубой)
+                    const colors = ['#ffd700', '#ff6b6b', '#87cefa', '#ffffff'];
+                    star.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+                    document.body.appendChild(star);
+
+                    // Удаляем звёздочку после падения, чтобы не засорять память
+                    setTimeout(() => {
+                        star.remove();
+                    }, 4000);
+                }, i * 50); // Задержка между появлением каждой звезды
+            }
+        }
+    </script>
+
+</body>
+</html>
